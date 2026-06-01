@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comidita</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Georgia', serif;
+}
+
+body{
+    height:100vh;
+    background: radial-gradient(circle, #1a0000, #000);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    color:white;
+}
+
+/* Niebla */
+body::before{
+    content:"";
+    position:absolute;
+    width:200%;
+    height:200%;
+    background:
+    radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 60%);
+    animation: fog 15s linear infinite;
+}
+
+@keyframes fog{
+    from{
+        transform:translate(-10%,-10%);
+    }
+    to{
+        transform:translate(10%,10%);
+    }
+}
+
+/* Título */
+h1{
+    font-size:4rem;
+    text-transform:uppercase;
+    letter-spacing:5px;
+    color:#ff4444;
+    text-shadow:
+        0 0 10px #ff0000,
+        0 0 20px #ff0000,
+        0 0 40px #990000;
+    animation: glow 2s infinite alternate;
+    z-index:1;
+}
+
+@keyframes glow{
+    from{
+        opacity:0.7;
+        transform:scale(1);
+    }
+    to{
+        opacity:1;
+        transform:scale(1.05);
+    }
+}
+
+p{
+    margin-top:20px;
+    font-size:1.2rem;
+    color:#ccc;
+    z-index:1;
+}
+
+/* Botón */
+button{
+    margin-top:30px;
+    padding:15px 30px;
+    font-size:1rem;
+    border:none;
+    background:#660000;
+    color:white;
+    cursor:pointer;
+    border-radius:10px;
+    transition:0.3s;
+    z-index:1;
+}
+
+button:hover{
+    background:#aa0000;
+    transform:scale(1.1);
+}
+
+#mensaje{
+    margin-top:25px;
+    font-size:1.4rem;
+    color:#ff6666;
+    text-align:center;
+    min-height:50px;
+    z-index:1;
+}
+
+/* Ojos */
+.eye{
+    position:absolute;
+    width:20px;
+    height:20px;
+    background:red;
+    border-radius:50%;
+    box-shadow:0 0 15px red;
+    animation: blink 4s infinite;
+}
+
+.eye1{
+    top:20%;
+    left:15%;
+}
+
+.eye2{
+    top:20%;
+    left:18%;
+}
+
+.eye3{
+    top:70%;
+    right:15%;
+}
+
+.eye4{
+    top:70%;
+    right:18%;
+}
+
+@keyframes blink{
+    0%,90%,100%{
+        transform:scaleY(1);
+    }
+    95%{
+        transform:scaleY(0.1);
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="eye eye1"></div>
+<div class="eye eye2"></div>
+<div class="eye eye3"></div>
+<div class="eye eye4"></div>
+
+<h1>Bienvenidos a Comidita</h1>
+
+<p>¿Te atreves a descubrir qué se oculta aquí?</p>
+
+<button onclick="mensajeTetrico()">
+    Invocar el menú secreto
+</button>
+
+<div id="mensaje"></div>
+
+<script>
+const mensajes = [
+    "🍔 La hamburguesa maldita ha despertado...",
+    "🍕 La pizza fantasma te está observando...",
+    "🌮 Algo se mueve en la cocina...",
+    "🍟 Las papas embrujadas han aparecido...",
+    "☠️ El chef espectral te da la bienvenida...",
+    "👁️ Hay algo detrás de ti..."
+];
+
+function mensajeTetrico(){
+    const aleatorio = Math.floor(Math.random() * mensajes.length);
+
+    document.getElementById("mensaje").innerHTML =
+        mensajes[aleatorio];
+
+    document.body.style.background =
+        `radial-gradient(circle, rgb(${Math.random()*100},0,0), #000)`;
+}
+</script>
+
+</body>
+</html>
